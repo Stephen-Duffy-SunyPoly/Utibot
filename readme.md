@@ -140,7 +140,11 @@ Whenever someone submits a response for a subjective problem, their submission w
 
 
 
-
+# Building
+1. Clone this repo
+2. Configure Gradle to use JDK 21 or newer
+3. Run `./gradlew shadowJar`
+4. Retrieve the result binary from `./build/libs/`
 
 
 
