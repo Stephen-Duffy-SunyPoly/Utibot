@@ -150,7 +150,7 @@ public class ModalRecievedListenerAdapter extends ListenerAdapter {
                     if(!subjective && judgeProgramMapping == null){
                         return;
                     }
-                    long subjectiveChannelId = 0;
+                    long problemChannelId = 0;
                     if(!subjective){
                         List<Message.Attachment> atl = judgeProgramMapping.getAsAttachmentList();
                         if(atl.isEmpty()){
@@ -158,12 +158,18 @@ public class ModalRecievedListenerAdapter extends ListenerAdapter {
                         }
                         event.deferReply().queue();
                         judgeProgramAttachment = judgeProgramMapping.getAsAttachmentList().getFirst();
+                        if(Main.config.shouldSaveBestAutoSubmissions()) {
+                            MessageChannel autoChannel = Main.competitionServer.createTextChannel("Problem "+name+" submissions archive",Main.competitionServer.getCategoryById(Main.config.getJudgeCategoryId()))
+                                    .syncPermissionOverrides().setTopic("Submissions for the problem "+name+" will appear here").complete();
+                            problemChannelId = autoChannel.getIdLong();
+                            autoChannel.sendMessage("Team submissions for the "+name+" problem will appear here. This channel is primarily intended for archival purposes. Only the best submission from each team will be kept").queue();
+                        }
                     } else {
                         event.deferReply().queue();
                         //create a channel is subjective
                         MessageChannel subjectiveChannel = Main.competitionServer.createTextChannel("Problem "+name+" scoring",Main.competitionServer.getCategoryById(Main.config.getJudgeCategoryId()))
                                 .syncPermissionOverrides().setTopic("Submissions for the problem "+name+" will appear here").complete();
-                        subjectiveChannelId = subjectiveChannel.getIdLong();
+                        problemChannelId = subjectiveChannel.getIdLong();
                         subjectiveChannel.sendMessage("Team submissions for the "+name+" problem will appear here. Make sure to score them in a timely manner").queue();
                     }
 
@@ -208,7 +214,7 @@ public class ModalRecievedListenerAdapter extends ListenerAdapter {
                         judgeProgramPath = judgeProgramAttachment.getFileName();
                     }
 
-                    Problem problem = new Problem(name,higherIsBetter,subjective,infoFileAttachment.getUrl(),judgeProgramPath,subjectiveChannelId);
+                    Problem problem = new Problem(name,higherIsBetter,subjective,infoFileAttachment.getUrl(),judgeProgramPath,problemChannelId);
                     ProblemManager.getInstance().add(problem);//this also regenerates images if necessary
 
                     event.getHook().sendMessage("Created new problem "+name+(!subjective?"\nRegenerating containers, this may take some time.":"")).queue();
