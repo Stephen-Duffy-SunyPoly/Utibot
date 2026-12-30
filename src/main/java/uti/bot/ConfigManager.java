@@ -27,6 +27,8 @@ public class ConfigManager {
 
     private boolean useSingleSubjectiveMessage = true;
 
+    private boolean saveBestAutoSubmissions = true;
+
     public ConfigManager(){
         boolean saveFile = false;
         try {
@@ -114,6 +116,11 @@ public class ConfigManager {
             } else {
                 saveFile = true;
             }
+            if(configJson.has("save-best-auto-submissions")){
+                saveBestAutoSubmissions = configJson.getBoolean("save-best-auto-submissions");
+            } else {
+                saveFile = true;
+            }
 
         } catch (IOException e) {
             System.err.println("Failed to load config file, generating new config.");
@@ -142,6 +149,7 @@ public class ConfigManager {
         configJson.put("problem-channel",problemsChannelId);
         configJson.put("feed-channel",feedChannelId);
         configJson.put("single-subjective-message",useSingleSubjectiveMessage);
+        configJson.put("save-best-auto-submissions", saveBestAutoSubmissions);
 
         Util.saveJSONObject(configJson,"config.json");
     }
@@ -262,5 +270,9 @@ public class ConfigManager {
 
     public boolean shouldUseSingleSubjectiveMessage() {
         return useSingleSubjectiveMessage;
+    }
+
+    public boolean shouldSaveBestAutoSubmissions() {
+        return saveBestAutoSubmissions;
     }
 }
