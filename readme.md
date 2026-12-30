@@ -27,8 +27,11 @@ Discord bot for easily hosting programing competitions
    2. In the config file, pate the server id into the field named `server-id` (replacing the 0 that is there)
    3. Edit the `register-message` string. The new content of this string will be displayed to all users when they join the Discord server. Note: this does support most Markdown formatting
    4. (OPTIONAL) Change the value of `single-subjective-message` if you don't want the bot to remove old submission for subjective problems when a team submits a new one.
-   5. DO NOT touch the rest of this file, it will automatically be updated as the bot sets the server up.
-   6. Save and close the config file.
+   5. (OPTIONAL) Change the value of `save-best-auto-submissions` if you don't
+   want the bot to save the best submissions teams have made for auto scored 
+   problems in a private channel 
+   6. DO NOT touch the rest of this file, it will automatically be updated as the bot sets the server up.
+   7. Save and close the config file.
 7. Wait for an error message to appear in the log that says: `A valid server id was not provided in the config file!` If you see a different error, you have a problem
 8. Run the application again (now with the updated config file) it should start up fairly fast now.
 9. In the discord server, run the `/setup` command
