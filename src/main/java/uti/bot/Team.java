@@ -15,7 +15,7 @@ public class Team {
     private final long textChannelId;
 
     private final ArrayList<Integer> scores = new ArrayList<>();
-    private final ArrayList<Long> subjectiveMessageIds = new ArrayList<>();
+    private final ArrayList<Long> submissionMessageIds = new ArrayList<>();
 
     public Team(String name, long roleId, long textChannelId){
         this.name = name;
@@ -28,7 +28,7 @@ public class Team {
             } else {
                 scores.add(Integer.MAX_VALUE);
             }
-            subjectiveMessageIds.add(0L);
+            submissionMessageIds.add(0L);
         }
     }
 
@@ -40,7 +40,7 @@ public class Team {
         JSONArray subjectiveMessages = json.getJSONArray("subjective-messages");
         for(int i=0;i< scores.length();i++){
             this.scores.add(scores.getInt(i));
-            subjectiveMessageIds.add(subjectiveMessages.getLong(i));
+            submissionMessageIds.add(subjectiveMessages.getLong(i));
 
         }
     }
@@ -56,7 +56,7 @@ public class Team {
         }
         json.put("scores",scoresOut);
         JSONArray subjectiveMessages = new JSONArray();
-        for(Long mId: subjectiveMessageIds){
+        for(Long mId: submissionMessageIds){
             subjectiveMessages.put(mId);
         }
         json.put("subjective-messages",subjectiveMessages);
@@ -128,7 +128,7 @@ public class Team {
 
     public void removeScore(int index){
         scores.remove(index);
-        subjectiveMessageIds.remove(index);
+        submissionMessageIds.remove(index);
     }
 
     public synchronized void setScore(int index,int score){
@@ -141,15 +141,15 @@ public class Team {
 
     public void addNewScore(int value){
         scores.add(value);
-        subjectiveMessageIds.add(0L);
+        submissionMessageIds.add(0L);
     }
 
-    public synchronized void setSubjectiveMessageId(int index,long messageId){
-        subjectiveMessageIds.set(index,messageId);
+    public synchronized void setSubmissionMessageId(int index, long messageId){
+        submissionMessageIds.set(index,messageId);
     }
 
-    public long getSubjectiveMessageId(int index){
-        return subjectiveMessageIds.get(index);
+    public long getSubmissionMessageId(int index){
+        return submissionMessageIds.get(index);
     }
 
     @Override

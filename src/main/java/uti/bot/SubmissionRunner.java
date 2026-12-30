@@ -42,6 +42,8 @@ public class SubmissionRunner implements Runnable {
     private final File scoreFile;
     private final File outputFile;
 
+    private final Message.Attachment attachment;
+
     public SubmissionRunner(ModalInteractionEvent event, Problem problem, Team team, Message.Attachment attachment) throws IOException {
         Language submissionLanguage = Language.fromFileExtension(attachment.getFileExtension());
         if(submissionLanguage == null){
@@ -54,6 +56,8 @@ public class SubmissionRunner implements Runnable {
         File outputFolder = new File("submissions/"+id+"/output/");
         boolean ignored = inputFolder.mkdirs();
         boolean ignored2 = outputFolder.mkdirs();
+
+        this.attachment = attachment;
 
         //copy problem files to input
         //maybe this is not necessary
@@ -171,6 +175,18 @@ public class SubmissionRunner implements Runnable {
                 }
             }
             team.setScore(problemIndex,score);
+            if(problem.getScoringOrArchiveChannelId() != 0){
+                MessageChannel archiveChannel = problem.getScoringChannel();
+                //delete the previous message if one exsists
+                long oldMessageId = team.getSubmissionMessageId(problemIndex);
+                if(oldMessageId != 0L){
+                    archiveChannel.retrieveMessageById(oldMessageId).complete().delete().queue();
+                }
+                FileUpload file = attachment.getProxy().downloadAsFileUpload(attachment.getFileName());
+                Message archiveMessage = archiveChannel.sendMessage("\"<@&\"+team.getRoleId()+\"> has made a submission that scored "+score)
+                        .addFiles(file).complete();
+                team.setSubmissionMessageId(problemIndex,archiveMessage.getIdLong());
+            }
             TeamManager.getInstance().save();
         } else {
             //worse

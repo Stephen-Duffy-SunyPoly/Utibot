@@ -21,16 +21,16 @@ public class Problem {
 
     private String judgePythonProgramPath;
 
-    private final long subjectiveScoringChannelId;
+    private final long scoringOrArchiveChannelId;
 
-    public Problem(String name, boolean higherIsBetter, boolean subjective, String infoFileLink, String judgePythonProgramPath, long subjectiveScoringChannelId){
+    public Problem(String name, boolean higherIsBetter, boolean subjective, String infoFileLink, String judgePythonProgramPath, long scoringOrArchiveChannelId){
         this.name = name;
         this.higherIsBetter = higherIsBetter;
         this.subjective = subjective;
         this.infoFileLink = infoFileLink;
         this.judgePythonProgramPath = judgePythonProgramPath;
-        this.subjectiveScoringChannelId = subjectiveScoringChannelId;
-        if(subjective && subjectiveScoringChannelId == 0){
+        this.scoringOrArchiveChannelId = scoringOrArchiveChannelId;
+        if(subjective && scoringOrArchiveChannelId == 0){
             throw new RuntimeException("Subjective problems must have an associated channel");
         }
     }
@@ -41,7 +41,7 @@ public class Problem {
         subjective = json.getBoolean("subjective");
         infoFileLink = json.getString("info-file-link");
         judgePythonProgramPath = json.getString("judge-program-path");
-        subjectiveScoringChannelId = json.getLong("subjective-channel");
+        scoringOrArchiveChannelId = json.getLong("subjective-channel");
     }
 
     public JSONObject asJSON(){
@@ -51,7 +51,7 @@ public class Problem {
         json.put("subjective",subjective);
         json.put("info-file-link",infoFileLink);
         json.put("judge-program-path",judgePythonProgramPath);
-        json.put("subjective-channel",subjectiveScoringChannelId);
+        json.put("subjective-channel", scoringOrArchiveChannelId);
         return json;
     }
 
@@ -109,15 +109,15 @@ public class Problem {
         return subjective;
     }
 
-    public long getSubjectiveScoringChannelId() {
-        return subjectiveScoringChannelId;
+    public long getScoringOrArchiveChannelId() {
+        return scoringOrArchiveChannelId;
     }
 
     public MessageChannel getScoringChannel(){
-        if(subjectiveScoringChannelId == 0){
+        if(scoringOrArchiveChannelId == 0){
             return null;
         }
-        return Main.competitionServer.getTextChannelById(subjectiveScoringChannelId);
+        return Main.competitionServer.getTextChannelById(scoringOrArchiveChannelId);
     }
 
     public void displayProblem(MessageChannel channel){

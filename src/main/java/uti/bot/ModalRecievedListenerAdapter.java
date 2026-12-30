@@ -232,7 +232,7 @@ public class ModalRecievedListenerAdapter extends ListenerAdapter {
                         long channelId = event.getChannelIdLong();
                         Problem problem = null;
                         for (int i=0;i<ProblemManager.getInstance().size();i++){
-                            if(channelId == ProblemManager.getInstance().get(i).getSubjectiveScoringChannelId()){
+                            if(channelId == ProblemManager.getInstance().get(i).getScoringOrArchiveChannelId()){
                                 problem =  ProblemManager.getInstance().get(i);
                                 break;
                             }
@@ -307,7 +307,7 @@ public class ModalRecievedListenerAdapter extends ListenerAdapter {
                             }
                             problem.setName(newName);
                             if(problem.isSubjective()){
-                                Objects.requireNonNull(Main.competitionServer.getGuildChannelById(problem.getSubjectiveScoringChannelId())).getManager().setName("Problem "+newName+" scoring").queue();
+                                Objects.requireNonNull(Main.competitionServer.getGuildChannelById(problem.getScoringOrArchiveChannelId())).getManager().setName("Problem "+newName+" scoring").queue();
                             } else {
                                 //have the images regenerated
                                 new Thread(() -> ContainerManager.getInstance().requestRegenerateImages()).start();
@@ -436,7 +436,7 @@ public class ModalRecievedListenerAdapter extends ListenerAdapter {
                             int problemIndex = ProblemManager.getInstance().getProblemIndex(problem);
                             //if we only want 1 subjective problem message per team
                             if(Main.config.shouldUseSingleSubjectiveMessage()){
-                                long messageId = team.getSubjectiveMessageId(problemIndex);
+                                long messageId = team.getSubmissionMessageId(problemIndex);
                                 if(messageId != 0){
                                     try {
                                         //get their last submit message
@@ -455,7 +455,7 @@ public class ModalRecievedListenerAdapter extends ListenerAdapter {
                                     .addComponents(ActionRow.of(Button.primary("score-submission","Score")))
                                     .complete();
                             if(Main.config.shouldUseSingleSubjectiveMessage()){
-                                team.setSubjectiveMessageId(problemIndex, submitMessage.getIdLong());
+                                team.setSubmissionMessageId(problemIndex, submitMessage.getIdLong());
                                 TeamManager.getInstance().save();
                             }
                             event.reply("Submission made for "+problemName).queue();
