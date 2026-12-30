@@ -183,7 +183,7 @@ public class SubmissionRunner implements Runnable {
                     archiveChannel.retrieveMessageById(oldMessageId).complete().delete().queue();
                 }
                 FileUpload file = attachment.getProxy().downloadAsFileUpload(attachment.getFileName());
-                Message archiveMessage = archiveChannel.sendMessage("\"<@&\"+team.getRoleId()+\"> has made a submission that scored "+score)
+                Message archiveMessage = archiveChannel.sendMessage("<@&"+team.getRoleId()+"> has made a submission that scored "+score)
                         .addFiles(file).complete();
                 team.setSubmissionMessageId(problemIndex,archiveMessage.getIdLong());
             }
